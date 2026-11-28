@@ -1,0 +1,8 @@
+{
+  "name": "School Digital Map",
+  "short_name": "School Map",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#28a745",
+  "theme_color": "#28a745"
+}

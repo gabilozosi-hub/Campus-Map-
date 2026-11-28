@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>School Digital Map</title>
+
+<link rel="manifest" href="manifest.json">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#f4f6f9;
+}
+
+header{
+    background:#28a745;
+    color:white;
+    text-align:center;
+    padding:20px;
+    box-shadow:0 2px 10px rgba(0,0,0,0.2);
+}
+
+.container{
+    display:flex;
+    max-width:1400px;
+    margin:20px auto;
+    gap:20px;
+    padding:20px;
+}
+
+.map-section{
+    flex:3;
+}
+
+.map-section img{
+    width:100%;
+    max-height:700px;
+    object-fit:contain;
+    border-radius:12px;
+    box-shadow:0 4px 12px rgba(0,0,0,0.2);
+}
+
+.sidebar{
+    flex:1;
+    background:white;
+    border-radius:12px;
+    padding:20px;
+    box-shadow:0 4px 12px rgba(0,0,0,0.15);
+}
+
+.sidebar h2{
+    color:#28a745;
+    margin-bottom:15px;
+}
+
+.sidebar button{
+    width:100%;
+    padding:14px;
+    margin-bottom:10px;
+    border:none;
+    border-radius:8px;
+    background:#28a745;
+    color:white;
+    font-size:15px;
+    cursor:pointer;
+    transition:.3s;
+    text-align:left;
+}
+
+.sidebar button:hover{
+    background:#218838;
+}
+
+.info-box{
+    margin-top:20px;
+    padding:15px;
+    background:#f8f9fa;
+    border-radius:8px;
+    border-left:5px solid #28a745;
+}
+
+.info-box h3{
+    color:#28a745;
+    margin-bottom:10px;
+}
+
+/* MOBILE SUPPORT */
+@media (max-width:768px){
+
+.container{
+    flex-direction:column;
+    padding:10px;
+}
+
+.map-section{
+    width:100%;
+}
+
+.sidebar{
+    width:100%;
+}
+
+.map-section img{
+    max-height:350px;
+}
+
+.sidebar button{
+    font-size:16px;
+    padding:16px;
+}
+
+header h1{
+    font-size:28px;
+}
+
+header p{
+    font-size:14px;
+}
+
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>School Digital Map</h1>
+    <p>Select an office or room from the list.</p>
+</header>
+
+<div class="container">
+
+    <div class="map-section" id="mapSection">
+        <img src="admissions.jpg" alt="Admissions Office">
+    </div>
+
+    <div class="sidebar">
+
+        <h2>Locations</h2>
+
+        <button onclick="showInfo('Admissions Office','Handles applications and admissions inquiries.','admissions.jpg')">
+            1. Admissions Office
+        </button>
+
+        <button onclick="showInfo('Registrar Office','Processes grades, records, and student documents.','registrar.jpg')">
+            2. Registrar's Office
+        </button>
+
+        <button onclick="showInfo('Cashier Office','Handles tuition payments and other fees.','cashier.jpg')">
+            3. Cashier's Office
+        </button>
+
+        <button onclick="showInfo('Guidance Office','Provides counseling and student support.','guidance.jpg')">
+            4. Guidance Office
+        </button>
+
+        <div class="info-box" id="info">
+            <h3>Admissions Office</h3>
+            <p>Handles applications and admissions inquiries.</p>
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+function showInfo(title, description, image){
+
+    document.getElementById("mapSection").innerHTML =
+    "<img src='" + image + "' alt='" + title + "'>";
+
+    document.getElementById("info").innerHTML =
+    "<h3>" + title + "</h3><p>" + description + "</p>";
+}
+
+if("serviceWorker" in navigator){
+    navigator.serviceWorker.register("service-worker.js");
+}
+</script>
+
+</body>
+</html>
